@@ -49,7 +49,6 @@ if '__main__' == __name__:
     train_residuals = eval.calculate_residuals(
         y_train, y_train_pred
     )
-
     test_residuals = eval.calculate_residuals(
         y_test, y_test_pred
     )
@@ -60,8 +59,8 @@ if '__main__' == __name__:
                               train_residuals, test_residuals,
                               'Problem2_Regression/results/metrics/predictions.csv')
 
+    # Plot residuals and predictions
     plot.plot_residuals(test_residuals, y_test_pred)
-
     plot.plot_predictions(y_test, y_test_pred)
 
     # Evaluate the model performance
@@ -81,15 +80,17 @@ if '__main__' == __name__:
     # Export evaluation results to CSV
     exp.export_evaluation_csv(evaluation_results, 'Problem2_Regression/results/metrics/evaluation_metrics.csv')
 
+    # Verification of the regression model
     # 1. Verify the correctness of the regression coefficients and the orthogonality of residuals
     verify.verify_independent_solver(X_train, y_train)
 
     # 2. Verify the orthogonality of residuals
     verify.verify_residual_orthogonality(X_train, y_train, beta_hat)
 
-    # 6. Verify that the training error is less than or equal to the held-out error
+    # 6. Verify that the training error and held-out error difference
     error_diff = verify.verify_training_heldout_error(
         training_error=evaluation_results[:3],
         heldout_error=evaluation_results[3:],
     )
-    print("Training error is less than or equal to held-out error:", error_diff)
+    print("Difference in training and held-out error:")
+    print({i: error_diff[i] for i in error_diff})
