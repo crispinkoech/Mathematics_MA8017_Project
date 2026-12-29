@@ -7,6 +7,7 @@ sigmas against numpy's svd and verify the reconstruction of S.
 import numpy as np
 
 from Problem1_PCA_SVD.svd import svd
+from Problem1_PCA_SVD.evaluations import explained_variance
 
 def verify_svd_U_and_V(S):
     U, E, Vt = svd(S)
@@ -31,6 +32,13 @@ def verify_svd_reconstruction(S):
     )
 
 
+def verify_svd_mean(S):
+    mean = np.mean(S, axis=1, keepdims=True)
+    _, E1, _ = svd(S)
+    _, E2, _ = svd(S - mean)
+    assert explained_variance(E1, E1[:1]) > explained_variance(E2, E2[:1])
+
+
 S = [[2, 2],
      [1, -1],
      [2, 2],
@@ -39,3 +47,10 @@ S = [[2, 2],
 verify_svd_U_and_V(S)
 verify_svd_against_np(S)
 verify_svd_reconstruction(S)
+
+S2 = [[10, 11,  9],
+     [10,  9, 11],
+     [10, 11, 10],
+     [10, 10,  9]]
+
+verify_svd_mean(S2)
