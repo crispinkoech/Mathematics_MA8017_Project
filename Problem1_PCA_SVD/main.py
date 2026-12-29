@@ -16,7 +16,7 @@ from plotting import (
 )
 
 # Change path to where you have the images
-FOLDERS_PATH = '../Data/Problem1_dataset/att_faces'
+FOLDERS_PATH = './Data/Problem1_dataset/att_faces'
 
 images = []
 
