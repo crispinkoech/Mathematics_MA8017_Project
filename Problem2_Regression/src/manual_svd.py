@@ -231,7 +231,12 @@ def reconstruct_matrix(U, S, V):
 
 def manual_lstsq(U, S, V, y):
     '''
-    Perform least squares regression using SVD components to compute regression coefficients.
+    Perform least squares regression using SVD components and observed values to compute regression coefficients.
+    This function try to solve: beta_hat = V * S^-1 * U^T * y, where:
+    - U^T: Transpose of left singular vectors (rows)
+    - S^-1: Pseudoinverse of singular values (1D array)
+    - V: Right singular vectors (columns)
+    - y: Observed values
 
     Args:
         U: 2D array, left singular vectors (columns)
@@ -248,7 +253,7 @@ def manual_lstsq(U, S, V, y):
     # Step 1: Project y onto the left singular vectors
     projected = U.T @ y
 
-    # Step 2: Divide by singular values
+    # Step 2: Divide by singular values, which is equivalent to multiplying by the pseudoinverse of S
     scaled = projected / S
 
     # Step 3: Calculate regression coefficients
