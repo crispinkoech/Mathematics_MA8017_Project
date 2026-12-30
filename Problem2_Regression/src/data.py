@@ -1,5 +1,4 @@
 '''Feature columns for the regression model.'''
-
 FEATURE_COLUMNS = [
     "CRIM",
     "ZN",
@@ -15,6 +14,10 @@ FEATURE_COLUMNS = [
     "LSTAT"
 ]
 
+'''Target column for the regression model.'''
+TARGET_COLUMN = "target"
+
+'''Error analysis metrics for model evaluation.'''
 ERROR_ANALYSIS = [
         'RMSE_Train',
         'MAE_Train',
@@ -23,5 +26,3 @@ ERROR_ANALYSIS = [
         'MAE_Test',
         'R2_Test'
     ]
-
-TARGET_COLUMN = "target"
