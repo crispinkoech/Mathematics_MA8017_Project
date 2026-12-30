@@ -34,18 +34,17 @@ def main():
     print(A)
 
     print("\n--- Custom SVD implementation ---")
-    print("U:", U_custom)
-    print("Sigma:", S_custom)
-    print("Vt:", Vt_custom)
-    print("Reconstructed A:", A_custom)
+    print("U:\n", U_custom)
+    print("\nSigma:\n", S_custom)
+    print("\nVt:\n", Vt_custom)
+    print("\nReconstructed A:\n", A_custom)
 
 
     print("\n--- NumPy SVD implementation ---")
-    print("U:", U_numpy)
-    print("Sigma:", S_numpy)
-    print("Vt:", Vt_numpy)
-    print("Reconstructed A:", A_numpy)
-    print(A_numpy)
+    print("U:\n", U_numpy)
+    print("\nSigma:\n", S_numpy)
+    print("\nVt:\n", Vt_numpy)
+    print("\nReconstructed A:\n", A_numpy)
 
 
 if __name__ == "__main__":
